@@ -53,10 +53,10 @@ h1 .dot{color:var(--accent)}
 .section h2 .num{font-family:ui-monospace,Consolas,monospace;font-size:13px;letter-spacing:.12em;color:var(--accent)}
 .about-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:clamp(22px,4vw,60px);align-items:start}
 .about-text p{margin:0 0 16px;color:#ded9cd;font-size:16.5px}
-.about-text b{color:#fff}
+.about-text b{color:var(--accent)}
 .stats{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .stats li{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.stats b{display:block;font-size:26px;color:#fff}
+.stats b{display:block;font-size:26px;color:var(--accent)}
 .stats span{font-size:13.5px;line-height:1.55;color:var(--muted)}
 .cards{display:grid;gap:22px}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
@@ -145,12 +145,18 @@ h1{font-family:Georgia,"Songti SC",serif;font-weight:500;letter-spacing:-.04em;c
 .card p,.card ul,.row p,.about-text p{color:#4a4741}
 .media,.gallery{background:#f1ede5;border-color:var(--line)}
 .gallery img{background:#fff;border-color:var(--line)}
+.music-gallery{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px;background:#fffaf2;border-bottom:1px solid var(--line)}
+.music-gallery figure{margin:0;min-width:0}
+.music-gallery img{height:clamp(230px,34vw,390px);object-fit:contain;object-position:center;background:#fff7ec;border:1px solid #eee3d4;border-radius:10px}
+.music-gallery figcaption{padding:7px 2px 0;color:#625b52;font-size:14px;text-align:center}
+.music-card .card-body{grid-column:1/-1}
 .project-meta div{background:#f8f4ec;border-color:var(--line)}
 .project-meta b{color:var(--accent)}
 .why{border-color:var(--accent);color:#45413a}
 .boundary,.row .meta,.row .note,.section-note,.contact-lede{color:#77736b}
 footer{color:#77736b}
 @media(max-width:900px){.site-header .wrap{height:64px}.gh{display:none}}
+@media(max-width:680px){.music-gallery{grid-template-columns:1fr;padding:12px}.music-gallery img{height:auto;max-height:620px}.music-gallery figure{max-width:360px;margin:auto;width:100%}}
 </style>
 </head>
 <body>
@@ -187,9 +193,9 @@ footer{color:#77736b}
           <span class="tb-title">fengqihe.dossier</span>
         </div>
         <div class="win-body">
-          <p class="eyebrow">杭州 · 2028 届 · 计算机科学与技术 + 软件工程（联合培养双学位）</p>
+          <p class="eyebrow">杭州 / 上海 · 2028 届 · 计算机科学与技术 + 软件工程（联合培养双学位）</p>
           <h1>冯琪贺<span class="dot">.</span></h1>
-          <p class="lede">做能跑起来的 AI 工具：把多步操作收敛成一句话，也把“好不好用”变成能复现的数字。</p>
+          <p class="lede">我在做 AI 应用与 Agent 工具，关注它们如何解决真实任务，也关注结果是否稳定、可验证。</p>
           <ul class="tags">
             <li>Multi-Agent</li>
             <li>RAG · MCP</li>
@@ -207,10 +213,8 @@ footer{color:#77736b}
 
   <section class="manifesto">
     <div class="wrap reveal">
-      <p class="new-manifesto">我想做的，不只是能演示的 AI 项目，而是真正能被人使用的 AI 工具。</p>
-      <p class="small new-manifesto">从需求、交互到工程实现，我会把复杂的多步骤任务整理成清晰、可靠、可复用的产品体验。</p>
-      <p>我不太相信“跑通了”这三个字。<br>先把“怎么算对”定下来，再动手。</p>
-      <p class="small">这个习惯来自论文那边的工作：同一套系统，既要放进受控缺陷集里考，也要放进真人写出来的隐蔽缺陷里考。两个数字一起看，才知道它真实的水位在哪。</p>
+      <p class="new-manifesto">我希望做出真正能帮人解决问题的 AI 工具。</p>
+      <p class="small new-manifesto">从任务拆解、交互设计到工程实现，我关注工具是否好用、稳定，也能用清晰的测试结果验证。</p>
     </div>
   </section>
 
@@ -219,7 +223,7 @@ footer{color:#77736b}
       <h2><span class="num">01</span>关于我</h2>
       <div class="about-grid reveal">
         <div class="about-text">
-          <p><b>我是谁：</b>计算机科学与技术专业本科生，主攻 AI Agent、LLM 应用、多模态处理与后端工程，计划寻找杭州 AI 应用开发、Agent 或 AI 后端实习。</p>
+          <p><b>我是谁：</b>计算机科学与技术专业本科生，主攻 AI Agent、LLM 应用、多模态处理与后端工程，正在寻找 AI 应用开发、Agent 或 AI 后端实习（杭州 / 上海）。</p>
           <p><b>我能做什么：</b>用 Python、Java、Go 和 Spring Boot 搭建可运行的应用，把 RAG、MCP、Function Calling、OCR 和模型评测接进真实工作流。</p>
           <p><b>我的工作方式：</b>先理解用户要完成的任务，再设计交互与数据流，最后用测试、日志和指标验证结果；目标是做真正能被人使用的工具。</p>
           <p>本科在读，<b>中国计量大学 计算机科学与技术 × 奥克兰理工大学 软件工程</b>联合培养双学位。在实习里做智能体工作流与后端系统，在论文里做评测基准，业余时间用 AI 辅助开发做能直接用的工具。</p>
@@ -293,40 +297,25 @@ footer{color:#77736b}
             </div>
           </article>
 
-          <article class="card reveal">
-            <div class="media">
-              <svg viewBox="0 0 520 200" role="img" aria-label="语音到大模型到云端生成再到硬件播放的端到端链路">
-                <rect width="520" height="200" fill="#1b1a18"></rect>
-                <rect x="20" y="52" width="140" height="72" rx="10" fill="#2a2723" stroke="#3a3630"></rect>
-                <text x="90" y="82" fill="#f3f0e9" font-size="13" text-anchor="middle">语音指令</text>
-                <text x="90" y="103" fill="#a29b90" font-size="11.5" text-anchor="middle">一句话描述心情</text>
-                <path d="M168 88 h20" stroke="#c4693f" stroke-width="1.6"></path>
-                <path d="M188 84 l6 4 -6 4 z" fill="#c4693f"></path>
-                <rect x="196" y="52" width="140" height="72" rx="10" fill="#2a2723" stroke="#3a3630"></rect>
-                <text x="266" y="82" fill="#f3f0e9" font-size="13" text-anchor="middle">云端生成</text>
-                <text x="266" y="103" fill="#a29b90" font-size="11.5" text-anchor="middle">FastMCP · nginx</text>
-                <path d="M344 88 h20" stroke="#c4693f" stroke-width="1.6"></path>
-                <path d="M364 84 l6 4 -6 4 z" fill="#c4693f"></path>
-                <rect x="372" y="52" width="128" height="72" rx="10" fill="#2a2723" stroke="#3a3630"></rect>
-                <text x="436" y="82" fill="#f3f0e9" font-size="13" text-anchor="middle">硬件播放</text>
-                <text x="436" y="103" fill="#a29b90" font-size="11.5" text-anchor="middle">DP 107 下发</text>
-                <text x="20" y="160" fill="#7f786e" font-size="12">固件侧用 MCP 注册 device_audio_url_play · 整包烧录约 73s</text>
-                <text x="20" y="182" fill="#7f786e" font-size="12">单曲渲染约 1.4s · 无需 GPU 实时出曲</text>
-              </svg>
+        <article class="card feature music-card reveal">
+            <div class="gallery music-gallery" aria-label="AI 情绪音乐伴侣界面截图">
+              <figure><img src="shots/music-companion-home.jpg" alt="AI 情绪音乐伴侣首页，展示情绪回应、音乐时光、今日情绪和随机一曲"><figcaption>首页与四项功能入口</figcaption></figure>
+              <figure><img src="shots/music-companion-today.jpg" alt="今日情绪页面，展示当天情绪记录和情绪变化"><figcaption>今日情绪记录</figcaption></figure>
+              <figure><img src="shots/music-companion-response.jpg" alt="快速回应页面，展示语音情绪回应和音乐播放状态"><figcaption>语音情绪回应</figcaption></figure>
             </div>
             <div class="card-body">
-              <p class="status">团队项目 · 端到端联调</p>
-              <h3>多模态 AI 音乐情感伴侣</h3>
-              <p>“说一句话，硬件立刻播放生成的音乐”——在没有 GPU 的前提下把这条链路跑通，现场演示不依赖平台工具配置。</p>
+              <p class="status">团队项目 · 全国大学生服务外包创新创业大赛浙江省一等奖</p>
+              <h3>多模态 AI 音乐情感伴侣「蛋小黄」</h3>
+              <p>用户说出当下感受，系统分析情绪并生成音乐，再通过实体设备播放。项目把语音交互、音乐生成与硬件体验连成完整流程。</p>
               <ul>
-                <li>固件侧基于 TuyaOpen + MCP 注册 device_audio_url_play 工具</li>
-                <li>设计 DP 107 下发通路，整包烧录约 73s</li>
-                <li>云端 FastMCP 提供生成服务、nginx 托管音频，修掉生成 URL 不可访问的问题</li>
-                <li>单曲渲染约 1.4s，无 GPU 实时出曲</li>
+                <li>基于 TuyaOpen + LVGL 开发 T5 AI Board 设备固件，完成语音采集、屏幕交互与音频播放联调</li>
+                <li>通过 FastMCP 注册播放工具并打通 DP 107 云端下发；参与 FastAPI 音频服务部署与 nginx 音频分发</li>
+                <li>CPU 即时生成等待音乐，GPU 后台生成正式音乐，播放完成后平滑切换</li>
+                <li>8 组测试共 364 项通过、0 失败；奖项为团队获得</li>
               </ul>
-              <p class="boundary">边界：硬件授权码与认证对接由团队完成。</p>
             </div>
           </article>
+
         </div>
 
         <article class="card feature reveal">
@@ -435,7 +424,7 @@ footer{color:#77736b}
   <section class="section" id="contact">
     <div class="wrap">
       <h2><span class="num">04</span>联系方式</h2>
-      <p class="contact-lede">目前在找 AI Agent / LLM 应用方向的实习（杭州，2028 届），也欢迎聊聊评测协议、Agent 工作流这一类话题。</p>
+      <p class="contact-lede">正在寻找 AI Agent / LLM 应用方向的实习机会（2028 届，杭州 / 上海）。欢迎通过邮件或微信联系我。</p>
       <ul class="contact-list reveal">
         <li><span class="k">Email</span><span class="v">2443423092@qq.com</span><span class="sp"><button class="copy" data-copy="2443423092@qq.com">复制</button><a class="gh" href="mailto:2443423092@qq.com">写邮件 ↗</a></span></li>
         <li><span class="k">微信</span><span class="v">13588424287</span><span class="sp"><button class="copy" data-copy="13588424287">复制</button></span></li>
@@ -483,3 +472,4 @@ document.querySelectorAll('button.copy').forEach((btn) => {
 </script>
 </body>
 </html>
+
